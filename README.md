@@ -2,7 +2,7 @@
 
 ### Temukan formasi yang tepat untukmu—lebih cepat, lebih terarah.
 
-Dashboard mandiri untuk mencari peluang CASN berdasarkan instansi, jabatan, lokasi, pendidikan, jenis formasi, dan jumlah kebutuhan. Tandai formasi pilihan, bandingkan kebutuhan, lalu buka detailnya.
+Ribuan peluang CASN dalam satu dashboard. Cari berdasarkan instansi, jabatan, lokasi, pendidikan, dan jumlah kebutuhan. Simpan formasi incaran, lalu buka detailnya saat kamu siap membandingkan.
 
 <p align="center">
   <a href="https://sscasn-six.vercel.app/">
@@ -16,39 +16,26 @@ Dashboard mandiri untuk mencari peluang CASN berdasarkan instansi, jabatan, loka
   <a href="https://sscasn.bkn.go.id/"><strong>Situs Resmi SSCASN</strong></a>
 </p>
 
-## Fitur
+## Cari peluang dengan lebih fokus
 
-- Cari dan filter data berdasarkan seleksi, instansi, jabatan, lokasi, jenis formasi, pengadaan, pendidikan, dan jumlah kebutuhan.
-- Lihat saran pendidikan dan jurusan dari data yang dimuat.
-- Urutkan kebutuhan dari yang terbanyak atau tersedikit.
-- Ekspor hasil yang sudah difilter ke CSV untuk dibandingkan lebih lanjut.
-- Simpan formasi pilihan di browser dan tampilkan kembali kapan saja.
-- Lihat ringkasan kebutuhan, pelamar, rasio, dan detail formasi jika sumber menyediakannya.
-- Gunakan dashboard responsif di desktop maupun ponsel.
-- Muat snapshot data SSCASN melalui endpoint PHP; cache lokal diperbarui maksimal setiap 15 menit dan data terakhir tetap disajikan jika sumber sedang gagal.
+- **Filter yang lengkap** — persempit hasil berdasarkan periode, instansi, jabatan, lokasi, jenis formasi, pengadaan, pendidikan, dan jumlah kebutuhan.
+- **Pendidikan lebih mudah dicari** — ketik jurusan atau pilih dari saran yang tersedia.
+- **Bandingkan kebutuhan** — urutkan formasi dari kebutuhan terbanyak atau tersedikit.
+- **Simpan pilihanmu** — tandai formasi menarik dan tampilkan kembali daftar pilihan kapan saja.
+- **Lihat detail pekerjaan** — buka informasi lokasi, kualifikasi pendidikan, rentang usia, estimasi gaji, deskripsi pekerjaan, dan persyaratan administrasi.
+- **Nyaman di ponsel maupun desktop** — daftar mobile menggunakan kartu dan popup detail; tampilan desktop menggunakan tabel.
 
-## Menjalankan secara lokal
+## Data yang terus diperbarui
 
-Persyaratan: PHP 8.1+ dengan HTTPS streams aktif. Tidak diperlukan Laravel, Composer, Node.js, atau proses build.
+Daftar formasi diambil dari API publik SSCASN BKN. Snapshot data disimpan sebagai JSON terkompresi di Vercel Blob dan diperiksa ulang setiap 15 menit. Jika API sedang tidak tersedia atau sementara mengembalikan data kosong, aplikasi mempertahankan data terakhir yang berhasil dimuat.
 
-```bash
-php -S 127.0.0.1:8000
-```
-
-Buka `http://127.0.0.1:8000`. PHP native menyajikan halaman dan endpoint JSON. Snapshot disimpan di direktori temporary sistem, bukan di repository.
-
-Opsional: atur `SSCASN_API_URL` untuk memakai endpoint JSON lain dengan properti `data` berupa array, atau `SSCASN_CACHE_SECONDS` untuk mengubah interval cache (60–86400 detik; default 900).
-
-## Berkas utama
-
-- `app.ts` — antarmuka, filter, statistik, pagination, detail, dan pilihan formasi. Ditulis dalam subset TypeScript yang juga valid sebagai JavaScript, jadi berjalan langsung tanpa bundler.
-- `index.php` — front controller PHP native dan proxy/cache untuk data publik SSCASN.
-- `app.js` — menu ponsel, tombol kembali ke atas, serta indikator koneksi.
-- `app.css` — gaya responsif dashboard.
-- `dashboard.blade.php` — shell HTML yang dimuat sebagai template PHP biasa. Ekstensi Blade dipertahankan untuk kebutuhan repository, tanpa Laravel maupun engine Blade.
+Jumlah formasi dapat berubah mengikuti data terbaru dari sumber API.
 
 ## Teknologi
 
-PHP native, TypeScript, JavaScript, CSS, dan template HTML ber-ekstensi Blade. Aplikasi ini tidak memakai Laravel.
+- Laravel dan PHP untuk aplikasi serta endpoint data.
+- JavaScript dan CSS untuk dashboard interaktif dan tata letak responsif.
+- Vercel untuk deployment.
+- Vercel Blob untuk penyimpanan snapshot JSON.
 
-> Proyek ini merupakan dashboard independen. Informasi resmi dan proses pendaftaran tetap mengacu pada situs SSCASN BKN.
+> Proyek ini merupakan dashboard independen untuk membantu pencarian formasi. Informasi resmi dan proses pendaftaran tetap mengacu pada situs SSCASN BKN.
