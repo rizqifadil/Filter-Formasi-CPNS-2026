@@ -27,10 +27,28 @@ function cacheLifetime(): int
 
 function sendJson(array $payload, int $status = 200): never
 {
+    $encoded = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    if ($encoded === false) {
+        $encoded = '{"error":true,"message":"Gagal menyusun respons JSON.","data":[]}';
+        $status = 500;
+    }
+    emitJson($encoded, $status);
+}
+
+function emitJson(string $encoded, int $status = 200): never
+{
     http_response_code($status);
     header('Content-Type: application/json; charset=utf-8');
     header('Cache-Control: no-store');
-    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    header('Vary: Accept-Encoding');
+    if (strlen($encoded) > 1024 && str_contains($_SERVER['HTTP_ACCEPT_ENCODING'] ?? '', 'gzip')) {
+        $compressed = gzencode($encoded, 6);
+        if ($compressed !== false) {
+            header('Content-Encoding: gzip');
+            $encoded = $compressed;
+        }
+    }
+    echo $encoded;
     exit;
 }
 
@@ -159,12 +177,9 @@ function serveFormations(): never
     if ($encoded === false) {
         sendJson(['error' => true, 'message' => 'Data tidak dapat dikirim.', 'data' => []], 500);
     }
-    header('Content-Type: application/json; charset=utf-8');
-    header('Cache-Control: no-store');
     header('X-Data-Updated: ' . gmdate(DATE_RFC7231, (int) $cached['saved_at']));
     header('X-Data-Stale: ' . ($fresh && !$refreshed ? 'true' : 'false'));
-    echo $encoded;
-    exit;
+    emitJson($encoded);
 }
 
 $requestPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
